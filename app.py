@@ -17,15 +17,16 @@ def expense_tracker():
                 print("Title cannot be empty.")
                 continue
 
-            amount_str = input("Enter amount : ").strip()
-            try:
-                amount = float(amount_str)
-                if amount <= 0:
-                    print("Amount must be greater than 0.")
-                    continue
-            except ValueError:
-                print("Invalid amount. Please enter a number.")
-                continue
+            while True:
+                amount_str = input("Enter amount : ").strip()
+                try:
+                    amount = float(amount_str)
+                    if amount <= 0:
+                        print("Amount must be greater than 0. Try again.")
+                        continue
+                    break
+                except ValueError:
+                    print("Invalid amount. Please enter a number (e.g., 50 or 12.75).")
 
             expenses.append({"title": title, "amount": amount})
             print(f"-----------------------------------Added '{title}' ({amount:.2f})-----------------------------------")
